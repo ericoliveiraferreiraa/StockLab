@@ -1,0 +1,26 @@
+Codigo,Titulo,Descricao,Lista,Tipo,Prioridade,Responsavel,Status,Evidencia esperada
+STK-001,Corrigir movimentações: entrada aumenta e saída desconta do estoque,"Entrada soma ao saldo e saída desconta. Saída maior que o disponível deve ser bloqueada.
+Arquivos: app.js
+Impacto: operadores e indicadores.",Priorizado,Correção,Alta,A definir,Em andamento,Antes/depois da entrada e saída
+STK-002,Corrigir classificação e indicadores de situação do estoque,"Definir Sem estoque, Estoque baixo e Disponível por regras consistentes.
+Arquivos: app.js, styles.css, index.html",Priorizado,Correção,Alta,A definir,Em andamento,Produtos zerados em vermelho e badges coerentes
+STK-003,Corrigir cálculos de valor em estoque e faturamento,"O valor em estoque deve considerar preço unitário multiplicado pela quantidade.
+Arquivos: app.js, index.html",Priorizado,Correção,Alta,A definir,Em andamento,Valor da métrica comparado ao catálogo
+STK-004,Impedir cadastro de produto com preço zero,"Não aceitar preço menor ou igual a zero no cadastro.
+Arquivos: app.js, index.html",Ideias/pendências,Correção,Média,A definir,Pendente,Mensagem de validação exibida
+STK-005,Atualizar preço ao editar produto,"Ao editar um produto, preço e cálculos derivados devem ser recalculados sem perder demais dados.
+Arquivos: app.js, index.html",Ideias/pendências,Correção,Média,A definir,Pendente,Preço alterado e métrica atualizada
+STK-006,Destacar visualmente estoque zerado,"Exibir vermelho e situação Sem estoque quando a quantidade chegar a zero.
+Arquivos: app.js, styles.css, index.html",Ideias/pendências,Melhoria,Média,A definir,Pendente,Produto zerado destacado
+STK-007,Integrar login demonstrativo à navegação,"Criar fluxo entre login/cadastro e painel sem quebrar navegação existente.
+Arquivos: index.html, styles.css, app.js",Ideias/pendências,Integração,Média,A definir,Em andamento,Demonstração login/cadastro/painel
+STK-008,Registrar escopo seguro do login demonstrativo,"Informar que não há autenticação real e não salvar senha em localStorage.
+Arquivos: index.html, app.js",Ideias/pendências,Integração/segurança,Alta,A definir,Em andamento,Aviso visível e ausência de senha em servidor
+STK-009,Preservar dados locais entre recarregamentos,"Manter produtos e movimentações no navegador sem afetar restauração inicial.
+Arquivos: app.js",Ideias/pendências,Integração,Média,A definir,Pendente,Recarregar página sem perda de dados
+STK-010,Atualizar documentação da versão 1.5,"Documentar entregas, arquivos alterados, limitações e pendências.
+Arquivos: LEIA-ME.txt, AULA05_MAPEAMENTO_ISSUES.md",Ideias/pendências,Documentação,Alta,A definir,Pendente,Documentação revisada
+STK-011,Registrar riscos e dependências da entrega,"Manter evidência de dependência de navegador/localStorage e risco de integração.
+Arquivos: AULA05_MAPEAMENTO_ISSUES.md",Ideias/pendências,Documentação,Média,A definir,Pendente,Lista de riscos registrada
+STK-012,Preparar demonstração integrada da versão 1.5,"Organizar fluxo completo e apresentação curta da melhoria integrada.
+Arquivos: aplicação completa",Ideias/pendências,Entrega,Alta,A definir,Pendente,Demonstração em até três minutos
