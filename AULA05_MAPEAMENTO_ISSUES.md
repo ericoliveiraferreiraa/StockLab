@@ -1,78 +1,54 @@
-# Mapeamento da Aula 5 — Integração e Gestão de Mudanças
+# Mapeamento das aulas 4, 5 e 6 — StockLab 1.5
 
-## Fonte
-- `SENAI_Aula_05_Sem_Cronograma.pdf`
-- Quadro atual: https://trello.com/b/Z5kz8kfM/stocklab-evolucao-para-a-versao-15
-- Sistema analisado: StockLab 1.4
+## Fontes e criterio
 
-## Objetivo da entrega parcial
-Integrar as alterações já planejadas ao fluxo existente, preservar os dados locais e tornar o estado da versão 1.5 rastreável no Trello.
+- Materiais locais `SENAI_Aula_04_Atividade_StockLab_Alunos.pdf`, `SENAI_Aula_05_Sem_Cronograma.pdf` e `SENAI_Projetos_de_Software_Aula_06_Documentacao.pdf`.
+- Quadro Trello [StockLab — Evolucao para a versao 1.5](https://trello.com/b/Z5kz8kfM/stocklab-evolucao-para-a-versao-15), conforme a captura fornecida.
+- `trello-import-aula05.csv`, que representa dados de importacao e nao necessariamente o estado atual do quadro.
+- Leitura do codigo em `app.js`, `index.html` e `styles.css`.
 
-## Issues identificados
+O mapa distingue **implementacao observada no codigo** de **validacao funcional**. A leitura do codigo nao substitui demonstracao no navegador nem evidencia de teste.
 
-| Código | Demanda | Tipo | Impacto | Prioridade | Arquivos previstos | Evidência esperada | Situação |
-|---|---|---|---|---|---|---|---|
-| STK-001 | Corrigir entrada para aumentar e saída para descontar o estoque | Correção | Todos os operadores e indicadores dependem do saldo correto | Alta | `app.js` | Antes/depois de entrada e saída; impedimento de saída acima do saldo | Em implementação |
-| STK-002 | Corrigir classificação e indicadores de situação do estoque | Correção | Evita produtos zerados ou baixos serem classificados incorretamente | Alta | `app.js`, `styles.css`, `index.html` | Produtos zerados em vermelho; baixo, disponível e sem estoque coerentes | Em implementação |
-| STK-003 | Corrigir cálculos de valor em estoque e faturamento | Correção | Torna métricas financeiras confiáveis | Alta | `app.js`, `index.html` | Métrica considerando `preço × estoque` e valor financeiro consistente | Em implementação |
-| STK-004 | Impedir cadastro com preço zero | Correção | Evita registro inválido no catálogo | Média | `app.js`, `index.html` | Mensagem de validação ao informar zero ou negativo | Pendente |
-| STK-005 | Atualizar preço ao editar produto sem alterar outros dados | Correção | Evita divergência entre catálogo e estoque | Média | `app.js`, `index.html` | A edição altera preço e recalcula o valor do estoque | Pendente |
-| STK-006 | Melhorar feedback visual de estoque zerado | Melhoria | Destaque alerta na visão geral e no catálogo | Média | `app.js`, `styles.css`, `index.html` | Produto com estoque zero com vermelho e situação “Sem estoque” | Pendente |
-| STK-007 | Integrar login demonstrativo à navegação | Integração | Define como o usuário chega ao painel sem confundir protótipo com autenticação real | Média | `index.html`, `app.js`, `styles.css` | Alternância login/cadastro, entrada no painel e saída da sessão demonstrativa | Em implementação |
-| STK-008 | Registrar conta demonstrativa somente em localStorage | Integração/segurança | Evita falsamente sugerir autenticação real e mantém dados locais | Alta | `app.js` | Aviso visível de demonstração; senha não é enviada a servidor | Em implementação |
-| STK-009 | Preservar dados de estoque e sessão local | Integração | Evita perda entre navegação e recarregamentos | Média | `app.js` | Produtos e movimentos persistidos no navegador; restauração limpa os dados | Pendente |
-| STK-010 | Atualizar documentação da versão | Documentação | Registra funcionalidades, limitações e arquivos alterados | Alta | `LEIA-ME.txt`, relatório Markdown/PDF | Versão 1.5 parcial, lista de entregas e pendências | Pendente |
-| STK-011 | Registrar riscos e dependências da entrega | Documentação | Torna decisões e bloqueios visíveis | Média | `AULA05_MAPEAMENTO_ISSUES.md` | Dependências de navegador, localStorage e Trello identificadas | Pendente |
-| STK-012 | Preparar demonstração integrada | Entrega | Permite apresentar o fluxo completo em até três minutos | Alta | Aplicação completa | Fluxo demonstrado: login/cadastro → painel → produto → movimentação | Pendente |
+## Issues e estado do codigo
 
-## Distribuição atual sugerida no Trello
+| Codigo | Demanda | Estado observado no codigo | Evidencia/limitacao |
+|---|---|---|---|
+| STK-001 | Entrada aumenta e saida desconta do estoque | Implementado | `saveMovement` soma entradas e subtrai saidas; bloqueia saida acima do saldo. Demonstrar no navegador. |
+| STK-002 | Classificacao e indicadores de estoque | Implementado | Zero = Sem estoque; abaixo de 5 = Estoque baixo; a partir de 5 = Disponivel. Alertas contam saldos abaixo de 5. |
+| STK-003 | Calculos de valor do estoque e faturamento | Parcial | Valor atual usa preco unitario x quantidade. Nao existe indicador de faturamento/vendas acumuladas. |
+| STK-004 | Impedir produto com preco zero | Implementado | Validacao JavaScript recusa preco menor ou igual a zero. |
+| STK-005 | Atualizar preco ao editar | Implementado | A edicao atualiza o preco e a renderizacao recalcula o valor exibido. |
+| STK-006 | Destacar estoque zerado | Implementado | Estado "Sem estoque" e estilos de alerta para saldo zero. |
+| STK-007 | Integrar login demonstrativo a navegacao | Implementado no codigo; escopo a confirmar | Cadastro/login/logout conduzem ao painel; a captura do Trello inclui uma nota indicando login fora do escopo. |
+| STK-008 | Registrar limites do login demonstrativo | Parcial | Aviso visivel e senha nao armazenada. Porem, no login nao ha comparacao com a senha cadastrada: qualquer senha com pelo menos seis caracteres e aceita para o e-mail existente. Nao e autenticacao. |
+| STK-009 | Preservar dados locais | Implementado | Produtos e movimentos usam `localStorage`; a sessao usa `sessionStorage`. Remover dados do navegador pode apagar os registros locais. |
+| STK-010 | Atualizar documentacao da versao | Implementado nesta entrega | `README.md`, `LEIA-ME.txt` e este mapa foram revisados; cadastro/login tem documento proprio. |
+| STK-011 | Registrar riscos e dependencias | Implementado nesta entrega | Dependencia do navegador e limites de armazenamento/autenticacao estao descritos nos documentos. |
+| STK-012 | Preparar demonstracao integrada | Roteiro documentado; execucao nao verificada | O guia de cadastro/login descreve passos manuais, mas nao ha evidencia de demonstracao executada nem testes automatizados. |
 
-### Priorizado
-- STK-001 Corrigir movimentações
-- STK-002 Corrigir classificação e indicadores
-- STK-003 Corrigir cálculos de valor em estoque
+## Estado visivel no Trello e divergencias
 
-### Ideias/pendências
-- STK-004 Impedir cadastro com preço zero
-- STK-005 Atualizar preço ao editar produto
-- STK-006 Melhorar estoque zerado
-- STK-007 Integrar login demonstrativo
-- STK-008 Registrar escopo seguro do login
-- STK-009 Preservar dados locais
-- STK-010 Atualizar documentação
-- STK-011 Registrar riscos e dependências
-- STK-012 Preparar demonstração
+Na captura fornecida, o quadro mostra 8 cartoes em **Ideias/pendencias**, 3 em **Priorizado**, 1 em **Planejado**, nenhum em **Em andamento** e nenhum em **Concluido**. As tres correcoes prioritarias correspondem a movimentacoes, classificacao do estoque e calculo do valor em estoque. A captura tambem mostra uma nota indicando que login esta fora do escopo.
 
-### Em andamento
-- Nenhum cartão deve ser marcado como concluído sem evidência.
-- Os três cartões prioritários podem permanecer em andamento até haver validação integrada.
+O CSV de importacao atribui status **Em andamento** aos STK-001, STK-002, STK-003, STK-007 e STK-008, divergindo da contagem visivel na captura. Portanto:
 
-## Regra de conclusão
-Um issue só estará concluído quando:
-1. atender ao objetivo aprovado;
-2. o código estiver salvo e organizado;
-3. a tela puder ser demonstrada;
-4. o Trello estiver atualizado;
-5. arquivos afetados e evidências estiverem registrados;
-6. limitações e riscos estiverem descritos.
+- Tratar a captura como fotografia mais recente fornecida, nao como acesso ao quadro em tempo real.
+- Tratar o CSV como registro da importacao, nao como estado atual.
+- Nao marcar issues como concluidos apenas porque o codigo correspondente existe; exigir demonstracao e evidencia.
+- Confirmar com a equipe/cliente o conflito entre a nota de escopo do Trello e o login que ja esta implementado.
 
-## Responsabilidades sugeridas
-- Desenvolvimento e validação técnica: equipe de projeto
-- Atualização do backlog e status: responsável pelo Trello
-- Evidências antes/depois: responsável pela documentação
-- Demonstração final: todos os integrantes
+## Evidencias e validacao pendentes
 
-## Dependências e riscos
-- Dependência: o sistema funciona com `localStorage` e não possui backend.
-- Dependência: login/cadastro é demonstrativo e não pode ser apresentado como autenticação real.
-- Risco: alterações no navegador podem ser perdidas por limpeza de dados ou uso de outro perfil.
-- Risco: uma nova tela pode deixar de ser integrada à navegação existente.
-- Prevenção: avisar no login, testar o fluxo completo e manter `Restaurar dados` como ferramenta didática.
-- Pendência externa: autenticação real exige servidor, banco de dados, sessão segura e criptografia adequada.
+1. Demonstrar uma entrada e uma saida, incluindo a tentativa de saida acima do saldo.
+2. Demonstrar saldos 0, abaixo de 5 e a partir de 5, conferindo badges e alertas.
+3. Alterar preco e conferir o indicador de valor do estoque.
+4. Demonstrar cadastro/login como fluxo local, deixando claro que qualquer senha de seis caracteres e aceita.
+5. Se o Trello for atualizado, registrar comentarios com o comportamento verificado e mover cartoes somente apos aprovacao de escopo e evidencia.
 
-## Arquivos a registrar no próximo commit
-- `index.html`
-- `styles.css`
-- `app.js`
-- `LEIA-ME.txt`
-- `AULA05_MAPEAMENTO_ISSUES.md`
+## Dependencias e riscos
+
+- Aplicacao estatica sem backend ou banco de dados; armazenamento local vinculado ao navegador/perfil.
+- Cadastro/login e apenas demonstrativo, sem validacao real de senha ou protecao dos dados.
+- Limpar os dados do navegador pode remover conta, catalogo ou movimentos.
+- A nota de escopo no quadro pode tornar o login uma funcionalidade nao solicitada.
+- Nao ha testes automatizados no repositorio; a validacao integrada ainda precisa ser feita.

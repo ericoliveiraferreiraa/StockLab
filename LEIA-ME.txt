@@ -1,26 +1,24 @@
-STOCKLAB - VERSAO 1.4 | SISTEMA FICTICIO PARA ANALISE DE PROJETO
+STOCKLAB - VERSAO 1.5 | SISTEMA FICTICIO PARA ATIVIDADE EDUCACIONAL
 
-1) Extraia todo o arquivo ZIP para uma pasta no computador.
-2) Abra o arquivo index.html no navegador Google Chrome ou Microsoft Edge.
-3) Explore as paginas Visao geral, Produtos, Movimentacoes e Sobre o sistema.
-4) Caso precise reiniciar as informacoes, clique em "Restaurar dados".
-5) Os registros ficam apenas no navegador utilizado; nao ha servidor ou banco externo.
+COMO EXECUTAR
+1) Abra index.html no Google Chrome ou Microsoft Edge.
+2) Se o navegador bloquear o armazenamento local em arquivos, use o Live Server
+   do VS Code ou outro servidor HTTP local.
+3) Crie uma conta demonstrativa para abrir o painel. O cadastro nao e autenticacao
+   real e nao deve ser usado com dados ou senhas reais.
+4) Explore Visao geral, Produtos, Movimentacoes e Sobre o sistema.
+5) "Restaurar dados" reinicia produtos e movimentacoes; a conta local permanece.
 
-SOBRE O PROJETO
-O sistema foi recebido de uma empresa anterior. A equipe atual devera compreender
-as funcionalidades existentes e elaborar um PLANO DE EVOLUCAO DO SOFTWARE.
-O objetivo NAO e desenvolver casos de teste formais nesta atividade.
+DOCUMENTACAO
+README.md - documentacao tecnica, funcionalidades e alinhamento com as aulas 4, 5 e 6
+docs/CADASTRO_LOGIN.md - fluxo, armazenamento e limitacoes de cadastro e login
+AULA05_MAPEAMENTO_ISSUES.md - issues, evidencias e comparacao com o Trello
 
-ARQUIVOS
-index.html - estrutura da interface
-styles.css - aparencia das telas
-app.js - regras da aplicacao e armazenamento local
-Roteiro_Alunos_StockLab.pdf - orientacoes da atividade
-
-AMBIENTE
-Pode abrir diretamente no navegador, sem instalar Node, banco de dados ou Docker.
-Em navegadores que restringem armazenamento local em arquivos, a turma pode
-utilizar a extensao Live Server do VS Code ou um servidor local HTTP simples.
+ARQUIVOS DA APLICACAO
+index.html - estrutura das telas
+styles.css - estilos e responsividade
+app.js - regras da aplicacao e armazenamento no navegador
 
 AVISO
-Software demonstrativo, sem autenticacao e sem backend; nao usar para dados reais.
+Aplicacao demonstrativa, sem servidor, banco de dados ou autenticacao segura.
+Os dados ficam no perfil/navegador local e podem ser apagados pelo proprio navegador.
